@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Cone Class</title>
+</head>
+<body>
+<script>
+/*
+Задание:
+Создайте класс Cone (конус), который будет расширять класс Circle (наследоваться от класса Circle), конструктор
+класса Cone должен принимать радиус и высоту конуса.
+В классе Cone добавьте метод getVolume, который будет возвращать объем конуса и переопределите метод getArea таким
+образом, чтобы он вычислял площадь полной поверхности конуса.
+По возможности используйте логику базового класса через ключевое слово super
+*/
+
+/*
+HW 25.11
+Результат вывести при помощи шаблонизатора mustache(поля классов)
+*/
+
+class Circle {
+    constructor(radius) {
+        this.radius = radius;
+    }
+
+    getArea() {
+        return Math.PI * Math.pow(this.radius, 2);
+    }
+}
+
+class Cone extends Circle {
+    constructor(radius, height) {
+        super(radius);
+        this.height = height;
+    }
+
+    getVolume() {
+        return (1/3) * Math.PI * Math.pow(this.radius, 2) * this.height;
+    }
+
+    getArea() {
+        const slantHeight = Math.sqrt(Math.pow(this.height, 2) + Math.pow(this.radius, 2));
+        const lateralArea = Math.PI * this.radius * slantHeight;
+        return baseArea + lateralArea;
+    }
+}
+
+// Пример использования
+const cone = new Cone(5, 10);
+console.log('Объем конуса:', cone.getVolume());
+console.log('Площадь поверхности конуса:', cone.getArea());
+console.log('Радиус:', cone.radius);
+console.log('Высота:', cone.height);
+</script>
+</body>
+</html>
